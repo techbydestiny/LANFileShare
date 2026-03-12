@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.10)
+project(LANFileShare)
+
+set(CMAKE_CXX_STANDARD 17)
+
+# Download tinyfiledialogs if not present
+include(FetchContent)
+FetchContent_Declare(
+    tinyfiledialogs
+    URL "https://sourceforge.net/projects/tinyfiledialogs/files/tinyfiledialogs.c/download"
+    URL "https://sourceforge.net/projects/tinyfiledialogs/files/tinyfiledialogs.h/download"
+)
+FetchContent_MakeAvailable(tinyfiledialogs)
+
+# Add executable
+add_executable(LANFileShare
+    src/main.cpp
+    src/DeviceDiscovery.cpp
+    src/FileTransfer.cpp
+)
+
+# Include directories
+target_include_directories(LANFileShare PRIVATE 
+    ${tinyfiledialogs_SOURCE_DIR}
+    include
+)
+
+# Link libraries
+target_link_libraries(LANFileShare PRIVATE 
+    ${tinyfiledialogs_SOURCE_DIR}/tinyfiledialogs.c
+)
