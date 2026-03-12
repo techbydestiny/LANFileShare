@@ -13,7 +13,7 @@ public:
 
 private:
     static const int TRANSFER_PORT = 6000;
-    static const int CHUNK_SIZE = 8192;
+    static const int CHUNK_SIZE;
     std::thread receiverThread;
     
     void receiverLoop();

@@ -4,6 +4,8 @@
 #include <cstring>
 #include <filesystem>
 
+const int FileTransfer::CHUNK_SIZE = 8192;
+
 FileTransfer::FileTransfer() {
     receiverThread = std::thread(&FileTransfer::receiverLoop, this);
 }
